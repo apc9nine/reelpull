@@ -1,51 +1,59 @@
+<div align="center">
+
 # reelpull
 
 **Download Instagram Reels, TikTok videos and YouTube Shorts from your terminal — one command, no account, no watermark.**
 
-[![PyPI version](https://img.shields.io/pypi/v/reelpull.svg)](https://pypi.org/project/reelpull/)
-[![PyPI downloads](https://img.shields.io/pypi/dm/reelpull.svg)](https://pypi.org/project/reelpull/)
-[![Python versions](https://img.shields.io/pypi/pyversions/reelpull.svg)](https://pypi.org/project/reelpull/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/apc9nine/reelpull?color=blue&logo=github)](https://github.com/apc9nine/reelpull/releases)
+[![Downloads](https://img.shields.io/github/downloads/apc9nine/reelpull/total?color=2ea44f&logo=github)](https://github.com/apc9nine/reelpull/releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/apc9nine/reelpull/tests.yml?branch=main&label=tests)](https://github.com/apc9nine/reelpull/actions)
+[![Python](https://img.shields.io/badge/python-3.9%2B-3776ab?logo=python&logoColor=white)](pyproject.toml)
+[![License](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/apc9nine/reelpull?style=social)](https://github.com/apc9nine/reelpull/stargazers)
+
+[**⬇ Download for Windows**](https://github.com/apc9nine/reelpull/releases/latest) · [Quick start](#quick-start) · [Usage](#usage) · [FAQ](#faq)
+
+</div>
 
 ![reelpull demo](https://raw.githubusercontent.com/apc9nine/reelpull/main/media/demo.gif)
 
-`reelpull` is a tiny command-line video downloader for the three places short videos actually live: **Instagram Reels**, **TikTok**, and **YouTube Shorts**. Paste a link — or ten — and get the MP4 on disk with a clean filename. No browser extensions, no sketchy ad-filled downloader sites, no login required for public posts.
+`reelpull` is a tiny command-line video downloader for the three places short videos actually live: **Instagram Reels**, **TikTok**, and **YouTube Shorts**. Paste a link — or ten — and get the MP4 on disk with a clean filename. No browser extensions, no ad-filled downloader sites, no login needed for public posts.
 
-It is a thin, friendly CLI on top of [yt-dlp](https://github.com/yt-dlp/yt-dlp), so it inherits yt-dlp's platform coverage and stays working when the sites change.
+It is a thin, friendly CLI on top of [yt-dlp](https://github.com/yt-dlp/yt-dlp), so it inherits yt-dlp's platform coverage and keeps working when the sites change.
 
-## Why reelpull
+## Features
 
-- **One command.** `reelpull <link>` and you're done.
-- **Batch-friendly.** Pass several links, a text file, or pipe your clipboard straight in.
-- **No account.** Public Reels, TikToks and Shorts download without logging in.
-- **Clean output.** Files are saved as `Title [id].mp4` — no `video_final_v2(1).mp4` garbage.
-- **Metadata first.** `--info` shows title, author, duration, resolution and size before you commit bandwidth.
-- **Audio-only mode.** `--audio` grabs just the sound track (mp3/m4a).
-- **Readable progress.** A real progress bar with speed and ETA.
+| | |
+| --- | --- |
+| **One command** | `reelpull <link>` and the video is on disk. |
+| **Batch-friendly** | Several links, a text file, or your clipboard piped straight in. |
+| **No account** | Public Reels, TikToks and Shorts download without logging in. |
+| **Clean filenames** | Saved as `Title [id].mp4` — not `video_final_v2(1).mp4`. |
+| **Metadata first** | `--info` shows title, author, duration, resolution and size before you download. |
+| **Audio only** | `--audio` grabs just the sound track (mp3/m4a). |
+| **Real progress bar** | Transfer speed, size and ETA. |
+| **Windows exe** | No Python? Grab the single-file `.exe` from Releases. |
+| **Cross-platform** | Windows, macOS and Linux — pure Python, no build steps. |
 
 ## Install
 
-```bash
-pip install reelpull
-```
-
-Or run it without installing:
-
-```bash
-pipx install reelpull
-```
-
-Requires Python 3.9+.
-
-## Windows .exe
-
-No Python? Grab `reelpull.exe` from the [Releases](https://github.com/apc9nine/reelpull/releases) page and run it from `cmd` or PowerShell:
+**Windows (no Python needed):** download [`reelpull.exe`](https://github.com/apc9nine/reelpull/releases/latest) and run it from `cmd` or PowerShell:
 
 ```powershell
 .\reelpull.exe --help
 ```
 
-The executable is built by the `build-exe` workflow on every release (PyInstaller, single file).
+**Any platform with Python 3.9+:**
+
+```bash
+pip install reelpull
+```
+
+or without installing:
+
+```bash
+pipx install reelpull
+```
 
 ## Quick start
 
@@ -91,7 +99,7 @@ reelpull [-h] [-o DIR] [--info] [--audio] [--cookies FILE]
 | `--quiet` | Print only errors and saved file paths (script-friendly). |
 | `--version` | Print the version and exit. |
 
-### Examples
+### Example
 
 ```bash
 $ reelpull --info https://www.tiktok.com/@scout2015/video/6718335390845095173
@@ -110,6 +118,14 @@ $ reelpull https://www.instagram.com/reel/DhfE8dGMz1w/ -o ~/Videos
   ✓ saved /home/you/Videos/Video by karanjohar [DhfE8dGMz1w].mp4  9.6 MB
 ```
 
+## Supported platforms
+
+| Platform | Links | Notes |
+| --- | --- | --- |
+| **Instagram** | `/reel/…`, `/reels/…`, `/p/…` | Public posts work without login. Use `--cookies` for private/age-gated. |
+| **TikTok** | `tiktok.com/@user/video/…`, `vm.tiktok.com/…` | Short share links are resolved automatically. |
+| **YouTube Shorts** | `youtube.com/shorts/…`, `youtu.be/…` | Any YouTube URL works, not just Shorts. |
+
 ## FAQ
 
 **Is it free?**
@@ -124,32 +140,29 @@ Into the current directory by default, or wherever `-o` points.
 **Why does it depend on yt-dlp?**
 Because yt-dlp is the most reliable extractor for these sites and is maintained daily. reelpull adds the ergonomics: URL detection from share text, stdin piping, clean filenames, `--info`, and a readable progress bar.
 
+**Why not use yt-dlp directly?**
+
+| | yt-dlp | reelpull |
+| --- | --- | --- |
+| Install | `pip install yt-dlp` | `pip install reelpull` |
+| Share text with a link | paste the URL only | paste the whole text |
+| Output name | `%(title)s [%(id)s].%(ext)s` template | `Title [id].mp4` out of the box |
+| Metadata preview | `-F` / `-J` | `reelpull --info <link>` |
+| Clipboard piping | `xclip -o \| yt-dlp -a -` | `xclip -o \| reelpull` |
+
 **Does it work on Windows / macOS / Linux?**
-Yes. It's pure Python and the console script is installed on every platform.
+Yes. It's pure Python and the console script is installed on every platform. On Windows there's also a standalone `.exe`.
 
 **It failed on a link — what now?**
 Update the engine first: `pip install -U yt-dlp`. If it still fails, open an issue with the link.
 
 ## Keywords
 
-instagram reels downloader · tiktok downloader · youtube shorts downloader · reel downloader · reels · tiktok · instagram · shorts · video downloader · python cli · command line · mp4 · no watermark
+instagram reels downloader · tiktok downloader · youtube shorts downloader · reel downloader · reels · tiktok · instagram · shorts · video downloader · python cli · command line · mp4 · no watermark · yt-dlp
 
-## Development
+## Contributing
 
-```bash
-git clone https://github.com/apc9nine/reelpull
-cd reelpull
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
-pytest
-```
-
-Build and check a release:
-
-```bash
-python -m build
-twine check dist/*
-```
+Issues and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). If reelpull saved you a click, a ⭐ helps other people find it.
 
 ## License
 
