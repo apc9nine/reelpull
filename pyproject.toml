@@ -49,10 +49,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/reelpull/reelpull"
-Repository = "https://github.com/reelpull/reelpull"
-Issues = "https://github.com/reelpull/reelpull/issues"
-Changelog = "https://github.com/reelpull/reelpull/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/apc9nine/reelpull"
+Repository = "https://github.com/apc9nine/reelpull"
+Issues = "https://github.com/apc9nine/reelpull/issues"
+Changelog = "https://github.com/apc9nine/reelpull/blob/main/CHANGELOG.md"
 
 [project.scripts]
 reelpull = "reelpull.cli:main"

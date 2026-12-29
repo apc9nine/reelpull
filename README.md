@@ -7,7 +7,7 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/reelpull.svg)](https://pypi.org/project/reelpull/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-![reelpull demo](https://raw.githubusercontent.com/reelpull/reelpull/main/media/demo.gif)
+![reelpull demo](https://raw.githubusercontent.com/apc9nine/reelpull/main/media/demo.gif)
 
 `reelpull` is a tiny command-line video downloader for the three places short videos actually live: **Instagram Reels**, **TikTok**, and **YouTube Shorts**. Paste a link — or ten — and get the MP4 on disk with a clean filename. No browser extensions, no sketchy ad-filled downloader sites, no login required for public posts.
 
@@ -39,7 +39,7 @@ Requires Python 3.9+.
 
 ## Windows .exe
 
-No Python? Grab `reelpull.exe` from the [Releases](https://github.com/reelpull/reelpull/releases) page and run it from `cmd` or PowerShell:
+No Python? Grab `reelpull.exe` from the [Releases](https://github.com/apc9nine/reelpull/releases) page and run it from `cmd` or PowerShell:
 
 ```powershell
 .\reelpull.exe --help
@@ -137,7 +137,7 @@ instagram reels downloader · tiktok downloader · youtube shorts downloader · 
 ## Development
 
 ```bash
-git clone https://github.com/reelpull/reelpull
+git clone https://github.com/apc9nine/reelpull
 cd reelpull
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"

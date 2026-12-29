@@ -4,11 +4,11 @@ Everything is already wired for PyPI. You need a GitHub account and a PyPI accou
 
 ## 0. Replace the placeholders
 
-The repo/metadata assumes the GitHub path `reelpull/reelpull`. Swap it for your username:
+The repo/metadata assumes the GitHub path `apc9nine/reelpull`. Swap it for your username:
 
 ```bash
 cd reelpull
-grep -rl 'reelpull/reelpull' . --exclude-dir=.venv --exclude-dir=.git | xargs sed -i 's#reelpull/reelpull#YOURNAME/reelpull#g'
+grep -rl 'apc9nine/reelpull' . --exclude-dir=.venv --exclude-dir=.git | xargs sed -i 's#apc9nine/reelpull#YOURNAME/reelpull#g'
 ```
 
 Files touched: `pyproject.toml` (project URLs), `README.md` (demo GIF + clone URL). Leave `src/reelpull/` alone — the package name itself stays `reelpull`.
