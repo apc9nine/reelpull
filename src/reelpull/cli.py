@@ -142,8 +142,19 @@ def _print_info(info: MediaInfo, style: _Style) -> None:
         print(f"  {style.dim(key + ':'):<16} {value}")
 
 
+def _encodes(ch: str) -> bool:
+    """True when the current stdout encoding can represent *ch*."""
+    enc = getattr(sys.stdout, "encoding", None) or "utf-8"
+    try:
+        ch.encode(enc)
+        return True
+    except (UnicodeEncodeError, LookupError):
+        return False
+
+
 def _make_progress(style: _Style):
     state = {"last": -1}
+    full, empty = ("█", "·") if _encodes("█") else ("#", "-")
 
     def hook(data: dict) -> None:
         if data.get("status") == "downloading":
@@ -156,7 +167,7 @@ def _make_progress(style: _Style):
             speed = data.get("speed") or 0
             bar_len = 24
             filled = int(bar_len * pct / 100)
-            bar = "█" * filled + "·" * (bar_len - filled)
+            bar = full * filled + empty * (bar_len - filled)
             line = (
                 f"  {style.cyan(bar)} {pct:3d}%  "
                 f"{human_size(done)} / {human_size(total or None)}  "
@@ -174,6 +185,11 @@ def _make_progress(style: _Style):
 def main(argv: Optional[Iterable[str]] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(list(argv) if argv is not None else None)
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     style = _Style(enabled=sys.stdout.isatty())
 
     urls = _collect_urls(args)
@@ -206,10 +222,12 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
                 if args.quiet:
                     print(path)
                 else:
-                    print(f"  {style.green('✓')} saved {style.bold(str(path))}  {style.dim(size)}")
+                    mark = "✓" if _encodes("✓") else "+"
+                    print(f"  {style.green(mark)} saved {style.bold(str(path))}  {style.dim(size)}")
         except ReelPullError as exc:
             failures += 1
-            print(f"  {style.red('✗')} {exc}", file=sys.stderr)
+            mark = "✗" if _encodes("✗") else "x"
+            print(f"  {style.red(mark)} {exc}", file=sys.stderr)
         except KeyboardInterrupt:  # pragma: no cover
             print("\nreelpull: interrupted", file=sys.stderr)
             return 130

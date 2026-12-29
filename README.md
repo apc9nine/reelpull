@@ -37,6 +37,16 @@ pipx install reelpull
 
 Requires Python 3.9+.
 
+## Windows .exe
+
+No Python? Grab `reelpull.exe` from the [Releases](https://github.com/reelpull/reelpull/releases) page and run it from `cmd` or PowerShell:
+
+```powershell
+.\reelpull.exe --help
+```
+
+The executable is built by the `build-exe` workflow on every release (PyInstaller, single file).
+
 ## Quick start
 
 ```bash
