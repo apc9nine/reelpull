@@ -4,6 +4,7 @@
 
 **Download Instagram Reels, TikTok videos and YouTube Shorts from your terminal — one command, no account, no watermark.**
 
+[![PyPI](https://img.shields.io/pypi/v/reelpull?color=blue&logo=pypi&logoColor=white)](https://pypi.org/project/reelpull/)
 [![Release](https://img.shields.io/github/v/release/apc9nine/reelpull?color=blue&logo=github)](https://github.com/apc9nine/reelpull/releases)
 [![Downloads](https://img.shields.io/github/downloads/apc9nine/reelpull/total?color=2ea44f&logo=github)](https://github.com/apc9nine/reelpull/releases)
 [![Tests](https://img.shields.io/github/actions/workflow/status/apc9nine/reelpull/tests.yml?branch=main&label=tests)](https://github.com/apc9nine/reelpull/actions)
