@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reelpull — download Instagram Reels, TikTok videos and YouTube Shorts from the terminal</title>
+<meta name="description" content="Free command-line downloader for Instagram Reels, TikTok videos and YouTube Shorts. One command, no account, no watermark. Windows .exe included.">
+<meta name="keywords" content="instagram reels downloader, tiktok downloader, youtube shorts downloader, reel downloader, tiktok video download, no watermark, python cli, windows exe, yt-dlp">
+<meta property="og:title" content="reelpull — download Instagram Reels, TikTok videos and YouTube Shorts from the terminal">
+<meta property="og:description" content="Free command-line downloader for Instagram Reels, TikTok videos and YouTube Shorts. One command, no account, no watermark. Windows .exe included.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://apc9nine.github.io/reelpull/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://apc9nine.github.io/reelpull/">
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --fg:#e6edf3; --dim:#8b949e; --accent:#2ea44f; --blue:#58a6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:860px; margin:0 auto; padding:56px 20px 80px; }
+  h1 { font-size:42px; margin:0 0 8px; letter-spacing:-.5px; }
+  .tag { font-size:19px; color:var(--dim); margin:0 0 28px; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:28px; }
+  a.btn { display:inline-block; padding:12px 20px; border-radius:8px; text-decoration:none; font-weight:600; }
+  .btn.primary { background:var(--accent); color:#fff; }
+  .btn.ghost { border:1px solid #30363d; color:var(--fg); }
+  pre { background:var(--panel); border:1px solid #30363d; border-radius:8px; padding:14px 16px; overflow:auto; font-size:14px; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 28px; }
+  td, th { border-bottom:1px solid #21262d; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { color:var(--dim); font-weight:600; }
+  h2 { margin-top:36px; font-size:22px; }
+  .dim { color:var(--dim); }
+  img.demo { width:100%; border-radius:8px; border:1px solid #30363d; margin:8px 0 24px; }
+  footer { margin-top:48px; color:var(--dim); font-size:14px; }
+  a { color:var(--blue); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>reelpull</h1>
+<p class="tag">Download Instagram Reels, TikTok videos and YouTube Shorts from your terminal — one command, no account, no watermark.</p>
+<div class="btns">
+  <a class="btn primary" href="https://github.com/apc9nine/reelpull/releases/latest/download/reelpull.exe">⬇ Download reelpull.exe</a>
+  <a class="btn ghost" href="https://github.com/apc9nine/reelpull">View on GitHub</a>
+</div>
+<img class="demo" src="https://raw.githubusercontent.com/apc9nine/reelpull/main/media/demo.gif" alt="reelpull demo">
+<h2>What it does</h2>
+<p>Paste a link — or ten — and get the MP4 on disk with a clean filename. No browser extensions, no ad-filled downloader sites, no login needed for public posts. A friendly CLI on top of yt-dlp.</p>
+<h2>Install</h2>
+<p><strong>Windows, no Python:</strong> download <a href="https://github.com/apc9nine/reelpull/releases/latest/download/reelpull.exe">reelpull.exe</a> and run it from cmd or PowerShell.</p>
+<pre><code>pip install reelpull</code></pre>
+<h2>Quick start</h2>
+<pre><code>reelpull https://www.instagram.com/reel/DhfE8dGMz1w/
+reelpull https://www.tiktok.com/@scout2015/video/6718335390845095173 -o ~/Videos
+reelpull --info <link></code></pre>
+<h2>Features</h2>
+<table>
+<tr><th>One command</th><td><code>reelpull &lt;link&gt;</code> and the video is on disk.</td></tr>
+<tr><th>Batch-friendly</th><td>Several links, a text file, or your clipboard piped straight in.</td></tr>
+<tr><th>No account</th><td>Public Reels, TikToks and Shorts download without logging in.</td></tr>
+<tr><th>Clean filenames</th><td>Saved as <code>Title [id].mp4</code>.</td></tr>
+<tr><th>Metadata first</th><td><code>--info</code> shows title, author, duration, resolution and size.</td></tr>
+<tr><th>Audio only</th><td><code>--audio</code> grabs just the sound track.</td></tr>
+<tr><th>Windows exe</th><td>No Python? Grab the single-file <code>.exe</code> from Releases.</td></tr>
+</table>
+<footer>
+  <p>MIT licensed · <a href="https://github.com/apc9nine/reelpull">source</a> · <a href="https://github.com/apc9nine/reelpull/releases">releases</a> · <a href="https://github.com/apc9nine/userhunt">userhunt</a></p>
+</footer>
+</div>
+</body>
+</html>

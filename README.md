@@ -11,7 +11,7 @@
 [![License](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/apc9nine/reelpull?style=social)](https://github.com/apc9nine/reelpull/stargazers)
 
-[**⬇ Download for Windows**](https://github.com/apc9nine/reelpull/releases/latest) · [Quick start](#quick-start) · [Usage](#usage) · [FAQ](#faq)
+[**⬇ Download reelpull.exe**](https://github.com/apc9nine/reelpull/releases/latest/download/reelpull.exe) · [Quick start](#quick-start) · [Usage](#usage) · [FAQ](#faq)
 
 </div>
 
@@ -37,7 +37,7 @@ It is a thin, friendly CLI on top of [yt-dlp](https://github.com/yt-dlp/yt-dlp),
 
 ## Install
 
-**Windows (no Python needed):** download [`reelpull.exe`](https://github.com/apc9nine/reelpull/releases/latest) and run it from `cmd` or PowerShell:
+**Windows (no Python needed):** download [`reelpull.exe`](https://github.com/apc9nine/reelpull/releases/latest/download/reelpull.exe) and run it from `cmd` or PowerShell:
 
 ```powershell
 .\reelpull.exe --help
@@ -163,6 +163,10 @@ instagram reels downloader · tiktok downloader · youtube shorts downloader · 
 ## Contributing
 
 Issues and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). If reelpull saved you a click, a ⭐ helps other people find it.
+
+## Related
+
+**More from the same toolbox:** [userhunt](https://github.com/apc9nine/userhunt) — find a username across 15+ social sites from the terminal.
 
 ## License
 
